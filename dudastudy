@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duda Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rosa:#e8638a;--rosa2:#f2a0bc;--rosa-dim:rgba(232,99,138,0.12);--rosa-soft:#fde0ec;
+  --bg:#fff5f8;--bg2:#ffffff;--bg3:#fff0f5;--bg4:#fde0ec;
+  --text:#3a1a28;--text2:#8a5068;--text3:#c49ab0;
+  --bord:rgba(232,99,138,0.15);--bord2:rgba(232,99,138,0.28);
+  --green:#4a9a72;--gdim:rgba(74,154,114,0.15);
+  --amber:#c07830;--adim:rgba(192,120,48,0.15);
+  --red:#c04040;--rdim:rgba(192,64,64,0.15);
+  --rad:12px;--radl:16px;--radxl:20px;
+  --shad:0 2px 14px rgba(232,99,138,0.09);--shadm:0 4px 24px rgba(232,99,138,0.14);
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(232,99,138,0.045) 1px,transparent 1px);background-size:26px 26px;pointer-events:none;z-index:0}
+
+.wrap{display:flex;min-height:100vh;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+.side{width:230px;background:var(--bg2);border-right:1px solid var(--bord);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;box-shadow:var(--shad);z-index:100}
+.logo{padding:22px 18px 16px;border-bottom:1px solid var(--bord);cursor:pointer;transition:.15s}
+.logo:hover{background:var(--bg3)}
+.logo h1{font-family:'Playfair Display',serif;font-size:20px;color:var(--rosa);font-style:italic;line-height:1.1}
+.logo p{font-size:10px;color:var(--text3);margin-top:3px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.sidenav{flex:1;overflow-y:auto;padding:10px 8px}
+.nl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);padding:10px 10px 4px;font-weight:700}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:600;border:none;background:none;width:100%;text-align:left;transition:.15s}
+.ni:hover{background:var(--bg3);color:var(--rosa)}
+.ni.on{background:var(--rosa-dim);color:var(--rosa)}
+.ni .ic{width:16px;text-align:center;font-size:13px}
+/* drive tree */
+.drv-sem{margin:2px 0}
+.drv-sem-hd{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;cursor:pointer;color:var(--text2);font-size:12px;font-weight:700;border:none;background:none;width:100%;text-align:left;transition:.15s}
+.drv-sem-hd:hover{background:var(--bg3)}
+.drv-sem-hd.on{color:var(--rosa)}
+.drv-sem-mats{padding-left:16px;display:none}
+.drv-sem-mats.open{display:block}
+.drv-mat{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:12px;font-weight:600;border:none;background:none;width:100%;text-align:left;transition:.15s}
+.drv-mat:hover{background:var(--bg3)}
+.drv-mat.on{background:var(--rosa-dim);color:var(--rosa)}
+.drv-dot{width:7px;height:7px;border-radius:50%;background:var(--rosa2);flex-shrink:0}
+.sfoot{padding:12px 14px;border-top:1px solid var(--bord);font-size:10px;color:var(--text3);font-weight:600}
+
+/* ── MAIN ── */
+.main{margin-left:230px;flex:1;padding:26px;max-width:calc(100vw - 230px)}
+.pg{display:none}
+.pg.on{display:block;animation:fi .18s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ph{margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--bord);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ph h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:600}
+.ph p{color:var(--text3);font-size:12px;margin-top:3px;font-weight:600}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--radl);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shad)}
+.ct{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:12px;font-weight:700}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.met{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--rad);padding:14px 16px;box-shadow:var(--shad)}
+.ml{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-weight:700}
+.mv{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--rosa)}
+.ms{font-size:11px;color:var(--text3);margin-top:1px;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* ── BADGES ── */
+.b{display:inline-block;font-size:10px;padding:2px 9px;border-radius:99px;font-weight:700}
+.br{background:var(--rosa-dim);color:var(--rosa)}
+.bg2c{background:var(--gdim);color:var(--green)}
+.ba{background:var(--adim);color:var(--amber)}
+.bd{background:var(--rdim);color:var(--red)}
+.bp{background:var(--bg4);color:#c44d72}
+
+/* ── BTNS ── */
+.btn{padding:8px 18px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;border:1px solid var(--bord2);background:var(--bg3);color:var(--text2)}
+.btn:hover{background:var(--bg4)}
+.btnp{background:var(--rosa);color:#fff;border-color:var(--rosa);box-shadow:0 2px 8px rgba(232,99,138,.28)}
+.btnp:hover{background:#c44d72}
+.btns{padding:6px 13px;font-size:12px}
+.btnd{color:var(--red);border-color:var(--rdim);background:var(--rdim)}
+.btnd:hover{background:rgba(192,64,64,.2)}
+.btnw{background:transparent;border:1px solid var(--bord2);color:var(--text2)}
+.btnw:hover{background:var(--bg3)}
+
+/* ── COUNTDOWN ── */
+.cdg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.cdc{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--radl);padding:14px 16px;position:relative;overflow:hidden;box-shadow:var(--shad)}
+.cdc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rosa),var(--rosa2))}
+.cdu::before{background:linear-gradient(90deg,var(--red),#e88)}
+.cds::before{background:linear-gradient(90deg,var(--amber),#e8c070)}
+.cm{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:1px}
+.ct2{font-size:10px;color:var(--text3);margin-bottom:7px}
+.cdd-n{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:var(--rosa);line-height:1}
+.cdu .cdd-n{color:var(--red)} .cds .cdd-n{color:var(--amber)}
+.cdl{font-size:9px;color:var(--text3);margin-top:2px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cddt{font-size:10px;color:var(--text3);margin-top:5px}
+
+/* ── PROVAS TABLE ── */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:8px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);border-bottom:1px solid var(--bord);font-weight:700}
+.tbl td{padding:9px 10px;font-size:13px;border-bottom:1px solid rgba(232,99,138,.07);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg3)}
+
+/* ── NOTAS ── */
+.nc{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--rad);padding:14px;box-shadow:var(--shad)}
+.nb{height:5px;border-radius:99px;background:var(--bg4);margin-top:7px;overflow:hidden;position:relative}
+.nbf{height:100%;border-radius:99px;transition:width .5s}
+
+/* ── DRIVE / CADERNOS ── */
+.drv-view{display:none}
+.drv-view.on{display:block}
+/* breadcrumb */
+.bc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);margin-bottom:16px;font-weight:600;flex-wrap:wrap}
+.bc span{cursor:pointer;color:var(--rosa)}
+.bc span:hover{text-decoration:underline}
+.bc-sep{color:var(--text3)}
+/* grid cards */
+.drv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.drv-card{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--radl);padding:18px 14px;cursor:pointer;transition:.15s;box-shadow:var(--shad);position:relative;text-align:center}
+.drv-card:hover{border-color:var(--bord2);box-shadow:var(--shadm);transform:translateY(-2px)}
+.drv-icon{font-size:28px;margin-bottom:8px}
+.drv-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.drv-meta{font-size:10px;color:var(--text3);margin-top:3px;font-weight:600}
+.drv-add{border:2px dashed var(--bord2);background:transparent;box-shadow:none}
+.drv-add:hover{background:var(--bg3);border-color:var(--rosa)}
+.drv-add .drv-icon{color:var(--text3);font-size:22px}
+.drv-add .drv-name{color:var(--text3)}
+
+/* notebook writing */
+.nbk{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--radxl);box-shadow:var(--shadm);overflow:hidden}
+.nbkh{padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+.nbkh-t{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-style:italic}
+.nbkh-s{font-size:11px;color:rgba(255,255,255,.75)}
+.entry{border-bottom:1px solid rgba(232,99,138,.08);padding:14px 22px;cursor:pointer;transition:.12s;position:relative}
+.entry:hover{background:var(--bg3)}
+.entry:last-child{border-bottom:none}
+.edate{font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.etit{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.eprev{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%}
+.writing{padding:22px;background-image:repeating-linear-gradient(transparent,transparent 27px,rgba(232,99,138,.08) 28px);min-height:380px}
+.wtit{background:transparent;border:none;border-bottom:2px solid var(--bord2);border-radius:0;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--text);padding:0 0 8px;margin-bottom:14px;box-shadow:none;width:100%}
+.wtit:focus{outline:none;border-bottom-color:var(--rosa)}
+.wbody{background:transparent;border:none;border-radius:0;font-size:14px;line-height:28px;color:var(--text);min-height:340px;resize:none;padding:0;width:100%;font-family:'Nunito',sans-serif}
+.wbody:focus{outline:none}
+
+/* planner */
+.ptabs{display:flex;gap:3px;margin-bottom:16px;background:var(--bg4);padding:3px;border-radius:10px;width:fit-content}
+.ptab{padding:6px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:.15s}
+.ptab.on{background:var(--bg2);color:var(--rosa);box-shadow:0 1px 6px rgba(232,99,138,.15)}
+.prbar{height:8px;background:var(--bg4);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.prfill{height:100%;background:linear-gradient(90deg,var(--rosa),var(--rosa2));border-radius:99px;transition:width .4s}
+.si{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(232,99,138,.08)}
+.si:last-child{border-bottom:none}
+.cb{width:20px;height:20px;border-radius:6px;border:2px solid var(--bord2);cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;transition:.15s}
+.cb.on{background:var(--rosa);border-color:var(--rosa)}
+.sid{font-size:13px;font-weight:700} .sit{font-size:12px;color:var(--text2);margin-top:1px} .sim{font-size:11px;color:var(--text3);margin-top:1px;font-weight:600}
+
+/* audios */
+.aic{width:32px;height:32px;border-radius:50%;background:var(--rosa-dim);display:flex;align-items:center;justify-content:center;color:var(--rosa);font-size:13px;flex-shrink:0}
+.hi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(232,99,138,.08);font-size:13px}
+.hi:last-child{border-bottom:none}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(58,26,40,.5);z-index:999;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.mod{background:var(--bg2);border:1px solid var(--bord2);border-radius:var(--radxl);padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadm)}
+.mod h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);margin-bottom:3px}
+.msub{font-size:12px;color:var(--text3);margin-bottom:16px;font-weight:600}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.fg label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.fr{display:flex;gap:10px;flex-wrap:wrap}
+.fr .fg{flex:1;min-width:90px}
+input,select,textarea{background:var(--bg3);border:1px solid var(--bord);border-radius:10px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;padding:8px 12px;outline:none;transition:.15s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa);box-shadow:0 0 0 3px var(--rosa-dim)}
+select option{background:#fff}
+textarea{resize:vertical;min-height:80px}
+
+/* nota especial card */
+.nota-card{background:var(--bg2);border:1px solid var(--bord);border-radius:var(--rad);padding:14px;box-shadow:var(--shad)}
+.nota-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(232,99,138,.07);font-size:12px}
+.nota-row:last-child{border-bottom:none}
+.nota-row label{color:var(--text3);font-weight:600}
+.nota-row span{font-weight:700;font-family:'Playfair Display',serif;font-size:16px}
+
+.empty{padding:32px;text-align:center;color:var(--text3);font-size:13px;font-weight:600}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+@media(max-width:900px){.mets{grid-template-columns:1fr 1fr}.cdg{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.side{width:190px}.main{margin-left:190px;padding:14px}.mets{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}.cdg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- SIDEBAR -->
+<aside class="side">
+  <div class="logo" onclick="openAdmin()">
+    <h1 id="appname">Duda Study</h1>
+    <p id="appsub">Do 7º ao 10º Período</p>
+  </div>
+  <nav class="sidenav">
+    <div class="nl">Geral</div>
+    <button class="ni on" onclick="goPage('dash',this)"><span class="ic">✦</span>Dashboard</button>
+    <button class="ni" onclick="goPage('provas',this)"><span class="ic">◷</span>Provas & Contagem</button>
+    <button class="ni" onclick="goPage('notas',this)"><span class="ic">◎</span>Notas</button>
+    <div class="nl">Drive de Cadernos</div>
+    <div id="drive-nav"></div>
+    <div class="nl">Estudos</div>
+    <button class="ni" onclick="goPage('planner',this)"><span class="ic">◻</span>Planner</button>
+    <div class="nl">Outros</div>
+    <button class="ni" onclick="goPage('audios',this)"><span class="ic">◉</span>Áudios</button>
+    <button class="ni" onclick="openAdmin()"><span class="ic">⚙</span>Configurações</button>
+  </nav>
+  <div class="sfoot">P1+P2+P3=90 · Trab=10 · Meta=65</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="pg-dash" class="pg on">
+  <div class="ph"><div><h2 id="dgreet">Olá, Duda!</h2><p id="ddate"></p></div></div>
+  <div class="mets">
+    <div class="met"><div class="ml">Próxima prova</div><div class="mv" id="dm1" style="font-size:14px;margin-top:2px">—</div><div class="ms" id="dm1s">—</div></div>
+    <div class="met"><div class="ml">Dias estudados</div><div class="mv" id="dm2">0</div><div class="ms">marcados</div></div>
+    <div class="met"><div class="ml">Média atual</div><div class="mv" id="dm3">—</div><div class="ms">meta: 65 pts</div></div>
+    <div class="met"><div class="ml">Anotações</div><div class="mv" id="dm4">0</div><div class="ms">no drive</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">Próximas avaliações</div><div id="dlist"></div></div>
+    <div class="card"><div class="ct">Desempenho por matéria</div><div id="ddesemp"></div></div>
+  </div>
+</div>
+
+<!-- PROVAS -->
+<div id="pg-provas" class="pg">
+  <div class="ph">
+    <div><h2>Provas & Contagem</h2><p id="provas-sem-label">Semestre ativo</p></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <select id="provas-sem-sel" onchange="renderProvas()" style="width:auto;min-width:140px"></select>
+    </div>
+  </div>
+  <div class="ct" style="padding-left:2px">Contagem regressiva</div>
+  <div class="cdg" id="cdg"></div>
+  <div class="card" style="overflow-x:auto">
+    <div class="ct">Cronograma completo</div>
+    <table class="tbl" id="pvtbl" style="min-width:560px"></table>
+  </div>
+</div>
+
+<!-- NOTAS -->
+<div id="pg-notas" class="pg">
+  <div class="ph">
+    <div><h2>Controle de Notas</h2><p>P1+P2+P3 = 90 pts · Trab = 10 pts · Exame substitui menor nota</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="notas-sem-sel" onchange="renderNotas()" style="width:auto;min-width:140px"></select>
+      <button class="btn btnp btns" onclick="openAddNota()">+ Registrar nota</button>
+    </div>
+  </div>
+  <div id="notascards" class="g3" style="margin-bottom:14px"></div>
+  <div class="card"><div class="ct">Histórico</div><div id="notashist"></div></div>
+</div>
+
+<!-- DRIVE / CADERNOS -->
+<div id="pg-drive" class="pg">
+  <div class="ph">
+    <div><h2>📁 Drive de Cadernos</h2><p>Seus cadernos organizados por semestre e matéria</p></div>
+    <button class="btn btnp btns" id="drv-add-btn" onclick="drvAdd()" style="display:none">+ Adicionar</button>
+  </div>
+  <!-- view: semestres -->
+  <div class="drv-view on" id="dv-sems">
+    <div class="drv-grid" id="dv-sems-grid"></div>
+  </div>
+  <!-- view: materias do semestre -->
+  <div class="drv-view" id="dv-mats">
+    <div class="bc" id="bc-mats"></div>
+    <div class="drv-grid" id="dv-mats-grid"></div>
+  </div>
+  <!-- view: paginas da materia -->
+  <div class="drv-view" id="dv-pags">
+    <div class="bc" id="bc-pags"></div>
+    <div class="nbk" id="nbk-list">
+      <div class="nbkh" id="nbkh-el">
+        <div class="nbkh-t" id="nbkh-tit">Caderno</div>
+        <div class="nbkh-s" id="nbkh-cnt">0 páginas</div>
+      </div>
+      <div id="nbk-entries"></div>
+    </div>
+  </div>
+  <!-- view: escrita -->
+  <div class="drv-view" id="dv-write">
+    <div class="bc" id="bc-write"></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btns" onclick="closeWrite()">← Voltar</button>
+      <button class="btn btnp btns" onclick="saveEntry()">💾 Salvar</button>
+      <button class="btn btns btnd" id="ebtn-del" style="margin-left:auto;display:none">Excluir</button>
+    </div>
+    <div class="nbk" style="min-height:500px">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--bord)">
+        <div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px" id="edate-d"></div>
+        <input type="text" class="wtit" id="etit" placeholder="Título da anotação...">
+      </div>
+      <div class="writing"><textarea class="wbody" id="ebody" placeholder="Escreva aqui..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANNER -->
+<div id="pg-planner" class="pg">
+  <div class="ph">
+    <div><h2>Planner de Estudos</h2><p>30 min dias úteis · 4h sábado · 4h domingo</p></div>
+    <button class="btn btnp btns" onclick="openMod('mod-sessao')">+ Sessão</button>
+  </div>
+  <div class="ptabs">
+    <button class="ptab on" onclick="showPlan('sem',this)">Semanal</button>
+    <button class="ptab" onclick="showPlan('men',this)">Mensal</button>
+    <button class="ptab" onclick="showPlan('semest',this)">Semestral</button>
+  </div>
+  <div id="plan-sem">
+    <div class="card">
+      <div class="ct">Progresso semanal</div>
+      <div class="prbar"><div class="prfill" id="prbar" style="width:0%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:14px;font-weight:600" id="prpct">0%</div>
+      <div id="plist-sem"></div>
+    </div>
+    <div class="card" id="extra-card" style="display:none"><div class="ct">Sessões extras</div><div id="plist-extra"></div></div>
+  </div>
+  <div id="plan-men" style="display:none"><div class="card"><div class="ct">Plano mensal</div><div id="plist-men"></div></div></div>
+  <div id="plan-semest" style="display:none"><div class="card"><div class="ct">Visão semestral</div><div id="plist-semest"></div></div></div>
+</div>
+
+<!-- ÁUDIOS -->
+<div id="pg-audios" class="pg">
+  <div class="ph">
+    <div><h2>Biblioteca de Áudios</h2><p>Organize seus áudios de aula</p></div>
+    <button class="btn btnp btns" onclick="openMod('mod-audio')">+ Catalogar</button>
+  </div>
+  <div id="audlist"></div>
+</div>
+
+</main>
+</div>
+
+<!-- ════ MODAIS ════ -->
+
+<!-- NOTA -->
+<div class="ov" id="mod-nota">
+  <div class="mod">
+    <h3>Registrar / Editar nota</h3>
+    <div class="msub">Selecione a matéria e o tipo de avaliação</div>
+    <div class="fr">
+      <div class="fg"><label>Semestre</label><select id="n-sem" onchange="updateNotaMats()"></select></div>
+      <div class="fg"><label>Matéria</label><select id="n-mat"></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Avaliação</label>
+        <select id="n-av">
+          <option value="p1">Prova 1 (0–30)</option>
+          <option value="p2">Prova 2 (0–30)</option>
+          <option value="p3">Prova 3 (0–30)</option>
+          <option value="trab">Trabalho (0–10)</option>
+          <option value="esp">Exame Especial (0–100)</option>
+        </select>
+      </div>
+      <div class="fg" style="flex:0;min-width:90px"><label>Pontuação</label><input type="number" id="n-val" step="0.5" placeholder="0"></div>
+    </div>
+    <div id="n-info" style="font-size:11px;color:var(--text3);font-weight:600;padding:8px 0"></div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-nota')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveNota()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SEMESTRE -->
+<div class="ov" id="mod-add-sem">
+  <div class="mod">
+    <h3>Novo semestre</h3>
+    <div class="msub">Configure o semestre e adicione as matérias</div>
+    <div class="fr">
+      <div class="fg"><label>Nome (ex: 8º Período)</label><input type="text" id="ns-nome" placeholder="8º Período"></div>
+      <div class="fg"><label>Ano/Semestre</label><input type="text" id="ns-ano" placeholder="2026/2"></div>
+    </div>
+    <div class="fg"><label>Matérias (uma por linha)</label>
+      <textarea id="ns-mats" placeholder="Direito Penal I&#10;Direito Administrativo&#10;Direito Tributário&#10;Direito Processual Civil V&#10;Estágio III"></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-add-sem')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveNewSem()">Criar semestre</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT SEMESTRE -->
+<div class="ov" id="mod-edit-sem">
+  <div class="mod">
+    <h3>Editar semestre</h3>
+    <div class="msub">Renomeie ou adicione matérias</div>
+    <div class="fr">
+      <div class="fg"><label>Nome</label><input type="text" id="es-nome"></div>
+      <div class="fg"><label>Ano/Semestre</label><input type="text" id="es-ano"></div>
+    </div>
+    <div class="fg"><label>Matérias (uma por linha)</label>
+      <textarea id="es-mats" style="min-height:120px"></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn btns btnd" onclick="deleteSem()" style="margin-right:auto">Excluir semestre</button>
+      <button class="btn btns" onclick="closeMod('mod-edit-sem')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveEditSem()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MATERIA -->
+<div class="ov" id="mod-add-mat">
+  <div class="mod">
+    <h3>Nova matéria</h3>
+    <div class="msub">Adicionar matéria ao semestre</div>
+    <div class="fg"><label>Nome da matéria</label><input type="text" id="nm-nome" placeholder="Ex: Direito Penal II"></div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-add-mat')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveNewMat()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PROVA ao cronograma -->
+<div class="ov" id="mod-add-prova">
+  <div class="mod">
+    <h3>Adicionar data de prova</h3>
+    <div class="msub">Preencha as datas das avaliações</div>
+    <div class="fr">
+      <div class="fg"><label>Semestre</label><select id="ap-sem" onchange="updateProvaMats()"></select></div>
+      <div class="fg"><label>Matéria</label><select id="ap-mat"></select></div>
+    </div>
+    <div class="fg"><label>Professor(a)</label><input type="text" id="ap-prof" placeholder="Nome do professor"></div>
+    <div class="fr">
+      <div class="fg"><label>Prova 1</label><input type="text" id="ap-p1" placeholder="dd/mm/aaaa"></div>
+      <div class="fg"><label>Prova 2</label><input type="text" id="ap-p2" placeholder="dd/mm/aaaa"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Prova 3</label><input type="text" id="ap-p3" placeholder="dd/mm/aaaa"></div>
+      <div class="fg"><label>Exame Especial</label><input type="text" id="ap-esp" placeholder="dd/mm/aaaa"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-add-prova')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveProva()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSAO -->
+<div class="ov" id="mod-sessao">
+  <div class="mod">
+    <h3>Nova sessão de estudo</h3>
+    <div class="fr">
+      <div class="fg"><label>Matéria</label><input type="text" id="s-mat" placeholder="Ex: Direito Penal"></div>
+      <div class="fg" style="flex:0;min-width:80px"><label>Minutos</label><input type="number" id="s-min" value="30" min="5"></div>
+    </div>
+    <div class="fg"><label>Tópico</label><input type="text" id="s-top" placeholder="Ex: Recuperação Judicial"></div>
+    <div class="fr">
+      <div class="fg"><label>Período</label>
+        <select id="s-per"><option value="sem">Semanal</option><option value="men">Mensal</option><option value="semest">Semestral</option></select>
+      </div>
+      <div class="fg"><label>Dia</label>
+        <select id="s-dia"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-sessao')">Cancelar</button>
+      <button class="btn btnp btns" onclick="addSessao()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<div class="ov" id="mod-audio">
+  <div class="mod">
+    <h3>Catalogar áudio</h3>
+    <div class="fr">
+      <div class="fg"><label>Matéria</label><input type="text" id="a-mat" placeholder="Ex: Empresarial II"></div>
+      <div class="fg"><label>Data</label><input type="text" id="a-data" placeholder="08/04/2026"></div>
+    </div>
+    <div class="fg"><label>Nome / Tópico</label><input type="text" id="a-nome" placeholder="Ex: Aula 03 — Falência"></div>
+    <div class="fg"><label>Observação</label><input type="text" id="a-obs" placeholder="Opcional"></div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-audio')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveAudio()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="ov" id="mod-admin">
+  <div class="mod">
+    <h3>⚙ Configurações</h3>
+    <div class="fg"><label>Nome do app</label><input type="text" id="adm-nome" placeholder="Duda Study"></div>
+    <div class="fg"><label>Subtítulo</label><input type="text" id="adm-sub" placeholder="Do 7º ao 10º Período"></div>
+    <div class="fg"><label>Nova senha (vazio = manter)</label><input type="password" id="adm-pw" placeholder="••••••"></div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-admin')">Cancelar</button>
+      <button class="btn btnp btns" onclick="saveAdmin()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="ov" id="mod-login">
+  <div class="mod" style="max-width:320px">
+    <h3>Acesso admin</h3><div class="msub">Digite a senha</div>
+    <div class="fg"><input type="password" id="login-pw" placeholder="••••••" onkeydown="if(event.key==='Enter')tryLogin()"></div>
+    <div id="login-err" style="color:var(--red);font-size:12px;display:none;margin-top:-6px">Senha incorreta.</div>
+    <div class="mfoot">
+      <button class="btn btns" onclick="closeMod('mod-login')">Cancelar</button>
+      <button class="btn btnp btns" onclick="tryLogin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════ ESTADO INICIAL ════
+var HOJE = new Date('2026-04-08');
+var META = 65, TRAB = 10;
+
+var DEFAULT_SEMS = [
+  {
+    id:'s7', nome:'7º Período', ano:'2026/1', ativo:true,
+    mats:[
+      {id:'emp2',nome:'Direito Empresarial II',prof:'Bruno Fabrício da Costa',p1:'31/03/2026',p2:'12/05/2026',p3:'',esp:'30/06/2026'},
+      {id:'trab2',nome:'Direito do Trabalho II',prof:'Marcelo Baltar Bastos',p1:'01/04/2026',p2:'13/05/2026',p3:'',esp:'01/07/2026'},
+      {id:'proc4',nome:'Proc. Civil IV',prof:'Fernando Lage Tolentino',p1:'30/03/2026',p2:'11/05/2026',p3:'',esp:'29/06/2026'},
+      {id:'civ6',nome:'Direito Civil VI (Família)',prof:'Bruno Torquato de Oliveira Naves',p1:'26/03/2026',p2:'07/05/2026',p3:'',esp:'02/07/2026'},
+      {id:'est1',nome:'Estágio I (Prática Simulada)',prof:'Carlos Henrique Carvalho Amaral',p1:'27/03/2026',p2:'08/05/2026',p3:'',esp:'03/07/2026'},
+      {id:'est2',nome:'Estágio II (Prática Real)',prof:'Carlos Henrique Carvalho Amaral',p1:'',p2:'15/05/2026',p3:'',esp:''},
+    ]
+  },
+  {id:'s8',nome:'8º Período',ano:'2026/2',ativo:false,mats:[]},
+  {id:'s9',nome:'9º Período',ano:'2027/1',ativo:false,mats:[]},
+  {id:'s10',nome:'10º Período',ano:'2027/2',ativo:false,mats:[]},
+];
+
+var DEFAULT_PLAN = [
+  {dia:'Segunda',mat:'Proc. Civil IV',top:'Teoria Geral dos Recursos',min:30,per:'sem'},
+  {dia:'Terça',mat:'Direito Empresarial II',top:'Falência — Verificação de Créditos',min:30,per:'sem'},
+  {dia:'Quarta',mat:'Direito do Trabalho II',top:'Contrato de Trabalho',min:30,per:'sem'},
+  {dia:'Quinta',mat:'Direito Civil VI',top:'Revisão geral',min:30,per:'sem'},
+  {dia:'Sexta',mat:'Estágio I',top:'Prática simulada',min:30,per:'sem'},
+  {dia:'Sábado',mat:'Direito Empresarial II',top:'Intensivo — Recuperação Judicial',min:120,per:'sem'},
+  {dia:'Sábado',mat:'Proc. Civil IV',top:'Intensivo — Princípios Recursais',min:120,per:'sem'},
+  {dia:'Domingo',mat:'Direito do Trabalho II',top:'Intensivo — Salário e Remuneração',min:120,per:'sem'},
+  {dia:'Domingo',mat:'Direito Civil VI',top:'Intensivo — Revisão',min:120,per:'sem'},
+  {dia:'Sem.1',mat:'Direito Empresarial II',top:'Revisão 1ª Parcial',min:180,per:'men'},
+  {dia:'Sem.2',mat:'Direito do Trabalho II',top:'Revisão parcial',min:180,per:'men'},
+  {dia:'Sem.3',mat:'Proc. Civil IV',top:'Simulado',min:180,per:'men'},
+  {dia:'Sem.4',mat:'Direito Civil VI',top:'Revisão geral',min:240,per:'men'},
+  {dia:'Abril',mat:'Empresarial II',top:'Falência — 2ª Parcial',min:600,per:'semest'},
+  {dia:'Maio',mat:'Trabalho II',top:'Salário — 2ª Parcial',min:600,per:'semest'},
+  {dia:'Junho',mat:'Todas',top:'Revisão geral — Finais',min:1200,per:'semest'},
+];
+
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+var S = {
+  sems:   ld('ds3_sems', DEFAULT_SEMS),
+  notas:  ld('ds3_not',[]),
+  audios: ld('ds3_aud',[]),
+  sessoes:ld('ds3_ses',[]),
+  plan:   ld('ds3_plan', DEFAULT_PLAN),
+  checks: ld('ds3_chk',{}),
+  entradas:ld('ds3_ent',{}), // {matId: [{tit,corpo,data}]}
+  cfg:    ld('ds3_cfg',{nome:'Duda Study',sub:'Do 7º ao 10º Período',pw:'duda2026'}),
+};
+
+function persist(){
+  sv('ds3_sems',S.sems);sv('ds3_not',S.notas);sv('ds3_aud',S.audios);
+  sv('ds3_ses',S.sessoes);sv('ds3_plan',S.plan);sv('ds3_chk',S.checks);
+  sv('ds3_ent',S.entradas);sv('ds3_cfg',S.cfg);
+}
+
+// ════ NAV ════
+var curPage='dash', curPlan='sem';
+var drv={semId:null,matId:null,entryIdx:null};
+
+function goPage(id,btn){
+  document.querySelectorAll('.pg').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('.ni').forEach(function(el){el.classList.remove('on');});
+  curPage=id;
+  if(btn) btn.classList.add('on');
+  var el=document.getElementById('pg-'+id);
+  if(el) el.classList.add('on');
+  if(id==='dash') renderDash();
+  if(id==='provas') renderProvas();
+  if(id==='notas') renderNotas();
+  if(id==='planner') renderPlan(curPlan);
+  if(id==='audios') renderAudios();
+  if(id==='drive') renderDrive();
+}
+
+function goDrive(btn){
+  document.querySelectorAll('.pg').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('.ni').forEach(function(el){el.classList.remove('on');});
+  if(btn) btn.classList.add('on');
+  document.getElementById('pg-drive').classList.add('on');
+  curPage='drive';
+  renderDrive();
+}
+
+function openMod(id){document.getElementById(id).classList.add('on');}
+function closeMod(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.ov').forEach(function(el){
+  el.addEventListener('click',function(e){if(e.target===el)el.classList.remove('on');});
+});
+
+// ════ HELPERS ════
+function pd(s){
+  if(!s||s==='—'||s==='') return null;
+  var p=s.split('/');
+  if(p.length<3) return null;
+  return new Date(parseInt(p[2]),parseInt(p[1])-1,parseInt(p[0]));
+}
+function diff(d){return Math.ceil((d-HOJE)/86400000);}
+function minStr(m){return m>=60?(m/60)+'h':m+'min';}
+function semById(id){return S.sems.find(function(s){return s.id===id;});}
+function matById(mid){
+  for(var i=0;i<S.sems.length;i++){
+    var m=S.sems[i].mats.find(function(m){return m.id===mid;});
+    if(m) return m;
+  }
+  return null;
+}
+function randId(){return 'm'+Date.now()+'_'+Math.floor(Math.random()*999);}
+
+// ════ SIDEBAR DRIVE ════
+function buildDriveNav(){
+  var nav=document.getElementById('drive-nav');
+  nav.innerHTML=S.sems.map(function(sem){
+    var mats=sem.mats;
+    return '<div class="drv-sem">'+
+      '<button class="drv-sem-hd" onclick="toggleSemNav(\''+sem.id+'\',this)">📁 '+sem.nome+'</button>'+
+      '<div class="drv-sem-mats" id="nav-'+sem.id+'">'+
+        mats.map(function(m){
+          return '<button class="drv-mat" onclick="navToPag(\''+sem.id+'\',\''+m.id+'\',this)">'+
+            '<span class="drv-dot"></span>'+m.nome+'</button>';
+        }).join('')+
+        '<button class="drv-mat" style="color:var(--text3)" onclick="goDrive()">+ Ver tudo</button>'+
+      '</div></div>';
+  }).join('');
+}
+
+function toggleSemNav(id,btn){
+  var el=document.getElementById('nav-'+id);
+  el.classList.toggle('open');
+  btn.classList.toggle('on');
+}
+
+function navToPag(semId,matId,btn){
+  drv.semId=semId; drv.matId=matId;
+  document.querySelectorAll('.pg').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('.ni,.drv-mat').forEach(function(el){el.classList.remove('on');});
+  if(btn) btn.classList.add('on');
+  document.getElementById('pg-drive').classList.add('on');
+  curPage='drive';
+  showDrvView('pags');
+  renderPags();
+}
+
+// ════ DRIVE ════
+function showDrvView(v){
+  ['sems','mats','pags','write'].forEach(function(x){
+    document.getElementById('dv-'+x).classList.remove('on');
+  });
+  document.getElementById('dv-'+v).classList.add('on');
+  var addBtn=document.getElementById('drv-add-btn');
+  if(v==='sems'){addBtn.style.display='';addBtn.textContent='+ Novo semestre';addBtn.onclick=function(){openMod('mod-add-sem');};}
+  else if(v==='mats'){addBtn.style.display='';addBtn.textContent='+ Nova matéria';addBtn.onclick=function(){openMod('mod-add-mat');};}
+  else {addBtn.style.display='none';}
+  if(v==='pags'){addBtn.style.display='';addBtn.textContent='+ Nova anotação';addBtn.onclick=function(){openWrite(null);};}
+}
+
+function renderDrive(){showDrvView('sems');renderSems();}
+
+function renderSems(){
+  var g=document.getElementById('dv-sems-grid');
+  g.innerHTML=S.sems.map(function(s){
+    var total=s.mats.reduce(function(a,m){return a+(S.entradas[m.id]||[]).length;},0);
+    return '<div class="drv-card" onclick="enterSem(\''+s.id+'\')" ondblclick="editSem(\''+s.id+'\')" title="Clique para abrir · Duplo clique para editar">'+
+      '<div class="drv-icon">📁</div>'+
+      '<div class="drv-name">'+s.nome+'</div>'+
+      '<div class="drv-meta">'+s.ano+' · '+s.mats.length+' matérias · '+total+' pág.</div></div>';
+  }).join('')+
+  '<div class="drv-card drv-add" onclick="openMod(\'mod-add-sem\')">'+
+    '<div class="drv-icon">+</div><div class="drv-name">Novo semestre</div></div>';
+}
+
+function enterSem(id){
+  drv.semId=id; drv.matId=null;
+  showDrvView('mats');
+  var sem=semById(id);
+  var bc=document.getElementById('bc-mats');
+  bc.innerHTML='<span onclick="renderDrive()">Drive</span><span class="bc-sep">/</span>'+sem.nome+
+    ' <button class="btn btns btnw" style="margin-left:6px;font-size:10px" onclick="editSem(\''+id+'\')">✏ Editar</button>';
+  var g=document.getElementById('dv-mats-grid');
+  g.innerHTML=sem.mats.map(function(m){
+    var cnt=(S.entradas[m.id]||[]).length;
+    var clr=['#e8638a','#c4729e','#d98aad','#e8a0bc','#f2bcd1','#d4708c','#c06880'];
+    var ci=sem.mats.indexOf(m)%clr.length;
+    return '<div class="drv-card" onclick="enterMat(\''+m.id+'\')">'+
+      '<div class="drv-icon" style="background:'+clr[ci]+'22;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:20px">📒</div>'+
+      '<div class="drv-name">'+m.nome+'</div>'+
+      '<div class="drv-meta">'+cnt+' página'+(cnt!==1?'s':'')+'</div></div>';
+  }).join('')+
+  '<div class="drv-card drv-add" onclick="openMod(\'mod-add-mat\')">'+
+    '<div class="drv-icon">+</div><div class="drv-name">Nova matéria</div></div>';
+}
+
+function enterMat(mid){
+  drv.matId=mid;
+  showDrvView('pags');
+  renderPags();
+}
+
+function renderPags(){
+  var sem=semById(drv.semId);
+  var mat=matById(drv.matId);
+  if(!sem||!mat) return;
+  var bc=document.getElementById('bc-pags');
+  bc.innerHTML='<span onclick="renderDrive()">Drive</span><span class="bc-sep">/</span>'+
+    '<span onclick="enterSem(\''+sem.id+'\')">'+sem.nome+'</span><span class="bc-sep">/</span>'+mat.nome;
+  var nbkh=document.getElementById('nbkh-el');
+  nbkh.style.background='linear-gradient(135deg,#e8638a,#d4708c)';
+  document.getElementById('nbkh-tit').textContent=mat.nome;
+  var ents=S.entradas[mat.id]||[];
+  document.getElementById('nbkh-cnt').textContent=ents.length+' página'+(ents.length!==1?'s':'');
+  document.getElementById('nbk-entries').innerHTML=ents.length?ents.map(function(e,i){
+    return '<div class="entry" onclick="openWrite('+i+')">'+
+      '<div class="edate">'+e.data+'</div>'+
+      '<div class="etit">'+e.tit+'</div>'+
+      '<div class="eprev">'+e.corpo+'</div></div>';
+  }).join(''):'<div class="empty">📖 Caderno vazio. Clique em "+ Nova anotação".</div>';
+}
+
+function openWrite(idx){
+  drv.entryIdx=idx;
+  var sem=semById(drv.semId);
+  var mat=matById(drv.matId);
+  var bc=document.getElementById('bc-write');
+  bc.innerHTML='<span onclick="renderDrive()">Drive</span><span class="bc-sep">/</span>'+
+    '<span onclick="enterSem(\''+sem.id+'\')">'+sem.nome+'</span><span class="bc-sep">/</span>'+
+    '<span onclick="enterMat(drv.matId)">'+mat.nome+'</span><span class="bc-sep">/</span>'+
+    (idx===null?'Nova anotação':'Editar anotação');
+  var delBtn=document.getElementById('ebtn-del');
+  if(idx!==null){
+    var e=(S.entradas[drv.matId]||[])[idx];
+    document.getElementById('etit').value=e.tit;
+    document.getElementById('ebody').value=e.corpo;
+    document.getElementById('edate-d').textContent=e.data;
+    delBtn.style.display='';
+    delBtn.onclick=function(){if(!confirm('Excluir?'))return;S.entradas[drv.matId].splice(idx,1);persist();closeWrite();};
+  } else {
+    document.getElementById('etit').value='';
+    document.getElementById('ebody').value='';
+    document.getElementById('edate-d').textContent=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    delBtn.style.display='none';
+  }
+  showDrvView('write');
+}
+
+function saveEntry(){
+  var tit=document.getElementById('etit').value.trim()||'Sem título';
+  var corpo=document.getElementById('ebody').value.trim();
+  if(!S.entradas[drv.matId]) S.entradas[drv.matId]=[];
+  var entry={tit:tit,corpo:corpo,data:HOJE.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+  if(drv.entryIdx!==null) S.entradas[drv.matId][drv.entryIdx]=entry;
+  else S.entradas[drv.matId].unshift(entry);
+  persist(); closeWrite();
+}
+
+function closeWrite(){showDrvView('pags');renderPags();}
+
+// editar semestre
+var editSemId=null;
+function editSem(id){
+  editSemId=id;
+  var s=semById(id);
+  document.getElementById('es-nome').value=s.nome;
+  document.getElementById('es-ano').value=s.ano;
+  document.getElementById('es-mats').value=s.mats.map(function(m){return m.nome;}).join('\n');
+  openMod('mod-edit-sem');
+}
+function saveEditSem(){
+  var s=semById(editSemId); if(!s) return;
+  s.nome=document.getElementById('es-nome').value.trim()||s.nome;
+  s.ano=document.getElementById('es-ano').value.trim()||s.ano;
+  var novas=document.getElementById('es-mats').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  var existentes=s.mats.map(function(m){return m.nome;});
+  novas.forEach(function(n){
+    if(!existentes.includes(n)) s.mats.push({id:randId(),nome:n,prof:'',p1:'',p2:'',p3:'',esp:''});
+  });
+  persist();closeMod('mod-edit-sem');buildDriveNav();renderSems();renderSemSels();
+}
+function deleteSem(){
+  if(!confirm('Excluir este semestre e todos os dados?')) return;
+  S.sems=S.sems.filter(function(s){return s.id!==editSemId;});
+  persist();closeMod('mod-edit-sem');buildDriveNav();renderDrive();renderSemSels();
+}
+
+// novo semestre
+function saveNewSem(){
+  var nome=document.getElementById('ns-nome').value.trim();
+  var ano=document.getElementById('ns-ano').value.trim();
+  if(!nome) return;
+  var mats=document.getElementById('ns-mats').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  S.sems.push({id:randId(),nome:nome,ano:ano,ativo:false,mats:mats.map(function(n){return{id:randId(),nome:n,prof:'',p1:'',p2:'',p3:'',esp:''};})});
+  persist();closeMod('mod-add-sem');buildDriveNav();renderSems();renderSemSels();
+}
+
+// nova materia
+function saveNewMat(){
+  var n=document.getElementById('nm-nome').value.trim(); if(!n) return;
+  var s=semById(drv.semId); if(!s) return;
+  s.mats.push({id:randId(),nome:n,prof:'',p1:'',p2:'',p3:'',esp:''});
+  persist();closeMod('mod-add-mat');buildDriveNav();enterSem(drv.semId);renderSemSels();
+}
+
+// ════ SELETORES DE SEMESTRE ════
+function renderSemSels(){
+  ['provas-sem-sel','notas-sem-sel','n-sem','ap-sem'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.innerHTML=S.sems.map(function(s){
+      return '<option value="'+s.id+'">'+s.nome+' ('+s.ano+')</option>';
+    }).join('');
+  });
+  updateNotaMats();
+  updateProvaMats();
+}
+
+function updateNotaMats(){
+  var sel=document.getElementById('n-sem'); if(!sel) return;
+  var sem=semById(sel.value);
+  var matSel=document.getElementById('n-mat'); if(!matSel) return;
+  matSel.innerHTML=sem?sem.mats.map(function(m){return '<option value="'+m.id+'">'+m.nome+'</option>';}).join(''):'';
+  updateNotaInfo();
+}
+
+function updateNotaInfo(){
+  var semSel=document.getElementById('n-sem'); if(!semSel) return;
+  var matSel=document.getElementById('n-mat'); if(!matSel||!matSel.value) return;
+  var mid=matSel.value;
+  var ns=S.notas.filter(function(n){return n.mid===mid;});
+  var p1=ns.find(function(n){return n.av==='p1';}); var v1=p1?p1.val:0;
+  var p2=ns.find(function(n){return n.av==='p2';}); var v2=p2?p2.val:0;
+  var p3=ns.find(function(n){return n.av==='p3';}); var v3=p3?p3.val:0;
+  var tr=ns.find(function(n){return n.av==='trab';}); var vt=tr?tr.val:TRAB;
+  var total=v1+v2+v3+vt;
+  var falta=META-total;
+  document.getElementById('n-info').textContent='Atual: '+total.toFixed(1)+' pts | '+(falta>0?'Faltam '+falta.toFixed(1)+' pts':'✓ Meta atingida!');
+}
+
+function updateProvaMats(){
+  var sel=document.getElementById('ap-sem'); if(!sel) return;
+  var sem=semById(sel.value);
+  var matSel=document.getElementById('ap-mat'); if(!matSel) return;
+  matSel.innerHTML=sem?sem.mats.map(function(m){return '<option value="'+m.id+'">'+m.nome+'</option>';}).join(''):'';
+}
+
+// ════ NOTAS ════
+function openAddNota(){
+  var sel=document.getElementById('notas-sem-sel');
+  document.getElementById('n-sem').value=sel.value;
+  updateNotaMats();
+  openMod('mod-nota');
+}
+
+function saveNota(){
+  var semSel=document.getElementById('n-sem');
+  var matSel=document.getElementById('n-mat');
+  var av=document.getElementById('n-av').value;
+  var val=parseFloat(document.getElementById('n-val').value);
+  if(!matSel.value||isNaN(val)) return;
+  var mid=matSel.value;
+  var idx=S.notas.findIndex(function(n){return n.mid===mid&&n.av===av;});
+  var mat=matById(mid);
+  var entry={mid:mid,mnom:mat?mat.nome:'',av:av,val:val,data:HOJE.toLocaleDateString('pt-BR')};
+  if(idx>=0) S.notas[idx]=entry; else S.notas.push(entry);
+  persist();closeMod('mod-nota');
+  document.getElementById('n-val').value='';
+  renderNotas();
+}
+
+function renderNotas(){
+  var sel=document.getElementById('notas-sem-sel'); if(!sel) return;
+  var sem=semById(sel.value); if(!sem) return;
+  var avL={p1:'Prova 1',p2:'Prova 2',p3:'Prova 3',trab:'Trabalho',esp:'Exame Especial',final:'Final'};
+
+  document.getElementById('notascards').innerHTML=sem.mats.map(function(m){
+    var ns=S.notas.filter(function(n){return n.mid===m.id;});
+    var p1=ns.find(function(n){return n.av==='p1';}); var v1=p1?p1.val:null;
+    var p2=ns.find(function(n){return n.av==='p2';}); var v2=p2?p2.val:null;
+    var p3=ns.find(function(n){return n.av==='p3';}); var v3=p3?p3.val:null;
+    var tr=ns.find(function(n){return n.av==='trab';}); var vt=tr?tr.val:TRAB;
+    var esp=ns.find(function(n){return n.av==='esp';});
+    // exame substitui menor prova
+    var provas=[v1,v2,v3].map(function(v){return v!==null?v:0;});
+    if(esp){
+      var menorIdx=provas.indexOf(Math.min.apply(null,provas));
+      provas[menorIdx]=Math.max(provas[menorIdx], esp.val/100*30); // esp é de 0-100, escala para 30
+    }
+    var totalProvas=provas[0]+provas[1]+provas[2];
+    var total=totalProvas+vt;
+    var temDados=v1!==null||v2!==null||v3!==null||tr;
+    var falta=META-total;
+    var c=total>=META?'var(--green)':falta<=20?'var(--amber)':'var(--red)';
+    var pct=Math.min(totalProvas/90*100,100);
+    var metaPct=Math.min((META-TRAB)/90*100,100);
+    return '<div class="nota-card">'+
+      '<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:1px">'+m.nome.split(' ').slice(0,3).join(' ')+'</div>'+
+      '<div style="font-size:28px;font-weight:600;font-family:Playfair Display,serif;color:'+(temDados?c:'var(--text3)')+'">'+
+        (temDados?total.toFixed(1):'—')+'<span style="font-size:12px;font-weight:600"> pts</span></div>'+
+      '<div style="font-size:10px;color:var(--text3);margin-top:2px">'+
+        'P1: '+(v1!==null?v1:'—')+' · P2: '+(v2!==null?v2:'—')+' · P3: '+(v3!==null?v3:'—')+(esp?' · Exame: '+esp.val:'')+' · Trab: '+vt+'</div>'+
+      '<div class="nb"><div class="nbf" style="width:'+pct+'%;background:'+(temDados?c:'var(--text3)')+'"></div>'+
+      '<div style="position:absolute;top:0;left:'+metaPct+'%;height:100%;width:2px;background:rgba(0,0,0,0.18)"></div></div>'+
+      '<div style="font-size:10px;font-weight:700;color:'+(temDados?c:'var(--text3)')+';margin-top:4px">'+
+        (temDados?(falta>0?'Faltam '+falta.toFixed(1)+' pts':'✓ Meta atingida!'):'Sem notas')+'</div>'+
+      '</div>';
+  }).join('');
+
+  var hist=document.getElementById('notashist');
+  var ns2=S.notas.filter(function(n){
+    return sem.mats.some(function(m){return m.id===n.mid;});
+  });
+  if(!ns2.length){hist.innerHTML='<div class="empty">Nenhuma nota registrada ainda.</div>';return;}
+  hist.innerHTML=ns2.slice().reverse().map(function(n,ri){
+    var i=S.notas.indexOf(n);
+    var c=n.val>=20?'var(--green)':n.val>=15?'var(--amber)':'var(--red)';
+    var mat=matById(n.mid);
+    return '<div class="hi">'+
+      '<span class="b br" style="min-width:80px;text-align:center">'+(mat?mat.nome.split(' ').slice(0,2).join(' '):n.mnom||'—')+'</span>'+
+      '<span style="flex:1;font-size:12px;color:var(--text2)">'+(avL[n.av]||n.av)+'</span>'+
+      '<span style="font-size:11px;color:var(--text3)">'+n.data+'</span>'+
+      '<span style="font-size:17px;font-weight:700;color:'+c+';font-family:Playfair Display,serif">'+n.val.toFixed(1)+'</span>'+
+      '<button class="btn btns btnd" style="padding:3px 8px" onclick="delNota('+i+')">✕</button></div>';
+  }).join('');
+}
+
+function delNota(i){S.notas.splice(i,1);persist();renderNotas();}
+
+// ════ PROVAS ════
+function openAddProva(){
+  renderSemSels();
+  openMod('mod-add-prova');
+}
+
+function saveProva(){
+  var semSel=document.getElementById('ap-sem');
+  var matSel=document.getElementById('ap-mat');
+  var sem=semById(semSel.value); if(!sem) return;
+  var mat=sem.mats.find(function(m){return m.id===matSel.value;}); if(!mat) return;
+  mat.prof=document.getElementById('ap-prof').value.trim();
+  mat.p1=document.getElementById('ap-p1').value.trim();
+  mat.p2=document.getElementById('ap-p2').value.trim();
+  mat.p3=document.getElementById('ap-p3').value.trim();
+  mat.esp=document.getElementById('ap-esp').value.trim();
+  persist();closeMod('mod-add-prova');renderProvas();
+}
+
+function renderProvas(){
+  var sel=document.getElementById('provas-sem-sel');if(!sel)return;
+  var sem=semById(sel.value);if(!sem)return;
+  document.getElementById('provas-sem-label').textContent=sem.nome+' — '+sem.ano;
+
+  var items=[];
+  sem.mats.forEach(function(m){
+    [['Prova 2',m.p2],['Prova 3',m.p3],['Exame',m.esp]].forEach(function(x){
+      var dt=pd(x[1]);if(!dt)return;
+      var d=diff(dt);
+      if(d>=0&&d<=90)items.push({mat:m.nome,label:x[0],data:x[1].slice(0,5),d:d});
+    });
+  });
+  items.sort(function(a,b){return a.d-b.d;});
+  document.getElementById('cdg').innerHTML=items.slice(0,9).map(function(p){
+    var cls=p.d<=7?'cdu':p.d<=21?'cds':'';
+    return '<div class="cdc '+cls+'">'+
+      '<div class="cm">'+p.mat.split(' ').slice(0,3).join(' ')+'</div>'+
+      '<div class="ct2">'+p.label+'</div>'+
+      '<div class="cdd-n">'+p.d+'</div>'+
+      '<div class="cdl">dias restantes</div>'+
+      '<div class="cddt">'+p.data+'</div></div>';
+  }).join('')||'<div style="color:var(--text3);font-size:13px;padding:12px">Nenhuma prova próxima nos próximos 90 dias.</div>';
+
+  function chip(d){
+    if(!d||d==='') return '<span style="color:var(--text3)">—</span>';
+    var dt=pd(d); if(!dt) return '<span style="font-size:12px;color:var(--text2)">'+d.slice(0,5)+'</span>';
+    var df=diff(dt);
+    var c=df>=0&&df<=14?'color:var(--red);font-weight:700':df>=0&&df<=30?'color:var(--amber);font-weight:700':'color:var(--text2)';
+    return '<span style="font-size:12px;'+c+'">'+d.slice(0,5)+(df>=0&&df<=60?' ('+df+'d)':'')+'</span>';
+  }
+
+  var th='<tr>'+['Matéria','Professor','P1','P2','P3','Exame'].map(function(h){
+    return '<th>'+h+'</th>';}).join('')+'</tr>';
+  var tb=sem.mats.map(function(m){
+    return '<tr><td style="font-weight:700;font-size:12px">'+m.nome+'</td>'+
+      '<td style="font-size:11px;color:var(--text2)">'+m.prof+'</td>'+
+      '<td>'+chip(m.p1)+'</td><td>'+chip(m.p2)+'</td><td>'+chip(m.p3)+'</td><td>'+chip(m.esp)+'</td></tr>';
+  }).join('');
+  document.getElementById('pvtbl').innerHTML=th+tb;
+}
+
+// ════ DASHBOARD ════
+function renderDash(){
+  document.getElementById('dgreet').textContent='✨ Olá, '+S.cfg.nome.split(' ')[0]+'!';
+  document.getElementById('ddate').textContent=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // prox prova de todos os semestres
+  var items=[];
+  S.sems.forEach(function(sem){
+    sem.mats.forEach(function(m){
+      [['P2',m.p2],['P3',m.p3],['Exame',m.esp]].forEach(function(x){
+        var dt=pd(x[1]);if(!dt)return;
+        var d=diff(dt);if(d>=0&&d<=60)items.push({mat:m.nome,label:x[0],data:x[1].slice(0,5),d:d,sem:sem.nome});
+      });
+    });
+  });
+  items.sort(function(a,b){return a.d-b.d;});
+  var prox=items[0];
+  document.getElementById('dm1').textContent=prox?prox.label+' — '+prox.mat.split(' ').slice(0,2).join(' '):'—';
+  document.getElementById('dm1s').textContent=prox?prox.data+' ('+prox.d+'d)':'—';
+  document.getElementById('dm2').textContent=Object.values(S.checks).filter(Boolean).length;
+  var totalAnots=0;
+  S.sems.forEach(function(sem){sem.mats.forEach(function(m){totalAnots+=(S.entradas[m.id]||[]).length;});});
+  document.getElementById('dm4').textContent=totalAnots;
+  var ns=S.notas;
+  document.getElementById('dm3').textContent=ns.length?(ns.reduce(function(a,b){return a+b.val;},0)/ns.length).toFixed(1):'—';
+
+  document.getElementById('dlist').innerHTML=items.slice(0,5).map(function(p){
+    var c=p.d<=14?'var(--red)':p.d<=30?'var(--amber)':'var(--rosa)';
+    return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(232,99,138,.08)">'+
+      '<span class="b br">'+p.mat.split(' ').slice(0,2).join(' ')+'</span>'+
+      '<span style="flex:1;font-size:12px;color:var(--text2)">'+p.label+'</span>'+
+      '<span style="font-size:12px;font-weight:700;color:'+c+'">'+p.d+'d</span>'+
+      '<span style="font-size:11px;color:var(--text3)">'+p.data+'</span></div>';
+  }).join('')||'<div class="empty">Sem provas nos próximos 60 dias</div>';
+
+  // desempenho — pega matérias do 7º
+  var sem7=semById('s7');
+  var mats=sem7?sem7.mats.slice(0,4):[];
+  document.getElementById('ddesemp').innerHTML=mats.map(function(m){
+    var ns2=S.notas.filter(function(n){return n.mid===m.id;});
+    var sum=ns2.reduce(function(a,b){return a+b.val;},0);
+    var pct=Math.min(sum/90*100,100);
+    var c=sum>=(META-TRAB)?'var(--green)':sum>=(META-TRAB)*0.7?'var(--amber)':'var(--red)';
+    return '<div style="margin-bottom:10px">'+
+      '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">'+
+      '<span style="font-weight:700;color:var(--text2)">'+m.nome.split(' ').slice(0,2).join(' ')+'</span>'+
+      '<span style="font-weight:700;color:'+c+'">'+sum.toFixed(1)+' pts</span></div>'+
+      '<div style="height:5px;background:var(--bg4);border-radius:99px;overflow:hidden">'+
+      '<div style="height:100%;width:'+pct+'%;background:'+c+';border-radius:99px;transition:width .4s"></div></div></div>';
+  }).join('')||'<div class="empty" style="padding:12px">Registre notas para ver o desempenho.</div>';
+}
+
+// ════ PLANNER ════
+function showPlan(view,btn){
+  curPlan=view;
+  ['sem','men','semest'].forEach(function(v){document.getElementById('plan-'+v).style.display=v===view?'':'none';});
+  document.querySelectorAll('.ptab').forEach(function(b){b.classList.remove('on');});
+  if(btn)btn.classList.add('on');
+  renderPlan(view);
+}
+
+function renderPlan(view){
+  var base=S.plan.filter(function(p){return p.per===view;});
+  var extras=S.sessoes.filter(function(s){return s.per===view;});
+
+  function siHTML(d,key,extraBtn){
+    var chk=S.checks[key];
+    return '<div class="si">'+
+      '<div class="cb '+(chk?'on':'')+'" onclick="toggleCk(\''+key+'\',this)">'+(chk?'✓':'')+'</div>'+
+      '<div style="flex:1">'+
+        '<div class="sid">'+d.dia+' <span class="b br" style="margin-left:4px">'+(d.mat||'').split(' ').slice(0,2).join(' ')+'</span></div>'+
+        '<div class="sit">'+(d.top||d.topico||'')+'</div>'+
+        '<div class="sim">'+minStr(d.min)+'</div>'+
+      '</div>'+(extraBtn||'')+'</div>';
+  }
+
+  if(view==='sem'){
+    var todos=base.concat(extras);
+    var done=todos.filter(function(d,i){return S.checks['p'+i];}).length;
+    var pct=todos.length?Math.round(done/todos.length*100):0;
+    document.getElementById('prbar').style.width=pct+'%';
+    document.getElementById('prpct').textContent=pct+'% concluído ('+done+'/'+todos.length+')';
+    document.getElementById('plist-sem').innerHTML=base.map(function(d,i){return siHTML(d,'p'+i);}).join('');
+    if(extras.length){
+      document.getElementById('extra-card').style.display='';
+      document.getElementById('plist-extra').innerHTML=extras.map(function(d,i){
+        return siHTML(d,'s'+i,'<button class="btn btns btnd" onclick="delSessao('+i+')" style="padding:3px 8px;margin-left:auto">✕</button>');
+      }).join('');
+    } else document.getElementById('extra-card').style.display='none';
+  }
+  if(view==='men'){
+    document.getElementById('plist-men').innerHTML=base.concat(extras).map(function(d,i){return siHTML(d,'m'+i);}).join('')||
+      '<div class="empty">Nenhuma sessão mensal. Clique em "+ Sessão".</div>';
+  }
+  if(view==='semest'){
+    document.getElementById('plist-semest').innerHTML=base.concat(extras).map(function(d,i){return siHTML(d,'ss'+i);}).join('')||
+      '<div class="empty">Nenhum bloco semestral. Clique em "+ Sessão".</div>';
+  }
+}
+
+function toggleCk(key,el){
+  S.checks[key]=!S.checks[key];
+  el.classList.toggle('on');el.textContent=S.checks[key]?'✓':'';
+  persist();
+  if(curPlan==='sem'){
+    var todos=S.plan.filter(function(p){return p.per==='sem';}).concat(S.sessoes.filter(function(s){return s.per==='sem';}));
+    var done=todos.filter(function(d,i){return S.checks['p'+i];}).length;
+    var pct=todos.length?Math.round(done/todos.length*100):0;
+    document.getElementById('prbar').style.width=pct+'%';
+    document.getElementById('prpct').textContent=pct+'% concluído ('+done+'/'+todos.length+')';
+  }
+}
+
+function addSessao(){
+  S.sessoes.push({mat:document.getElementById('s-mat').value,min:parseInt(document.getElementById('s-min').value)||30,top:document.getElementById('s-top').value||'Revisão',dia:document.getElementById('s-dia').value,per:document.getElementById('s-per').value});
+  persist();closeMod('mod-sessao');document.getElementById('s-top').value='';renderPlan(curPlan);
+}
+function delSessao(i){S.sessoes.splice(i,1);persist();renderPlan(curPlan);}
+
+// ════ ÁUDIOS ════
+function saveAudio(){
+  var nome=document.getElementById('a-nome').value.trim();if(!nome)return;
+  S.audios.unshift({mat:document.getElementById('a-mat').value,nome:nome,data:document.getElementById('a-data').value||HOJE.toLocaleDateString('pt-BR'),obs:document.getElementById('a-obs').value.trim()});
+  persist();closeMod('mod-audio');document.getElementById('a-nome').value='';document.getElementById('a-obs').value='';renderAudios();
+}
+function renderAudios(){
+  var el=document.getElementById('audlist');
+  if(!S.audios.length){el.innerHTML='<div class="card"><div class="empty">🎧 Nenhum áudio ainda.</div></div>';return;}
+  var por={};S.audios.forEach(function(a,i){if(!por[a.mat])por[a.mat]=[];por[a.mat].push({a:a,i:i});});
+  el.innerHTML=Object.keys(por).map(function(mat){
+    return '<div class="card"><div class="ct">'+mat+' — '+por[mat].length+' áudio(s)</div>'+
+      por[mat].map(function(x){
+        return '<div class="hi"><div class="aic">▶</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">'+x.a.nome+'</div><div style="font-size:11px;color:var(--text3)">'+x.a.data+(x.a.obs?' · '+x.a.obs:'')+'</div></div><button class="btn btns btnd" style="padding:3px 8px" onclick="delAudio('+x.i+')">✕</button></div>';
+      }).join('')+'</div>';
+  }).join('');
+}
+function delAudio(i){S.audios.splice(i,1);persist();renderAudios();}
+
+// ════ ADMIN ════
+function openAdmin(){
+  document.getElementById('login-pw').value='';
+  document.getElementById('login-err').style.display='none';
+  openMod('mod-login');
+}
+function tryLogin(){
+  if(document.getElementById('login-pw').value===S.cfg.pw){
+    closeMod('mod-login');
+    document.getElementById('adm-nome').value=S.cfg.nome;
+    document.getElementById('adm-sub').value=S.cfg.sub;
+    document.getElementById('adm-pw').value='';
+    openMod('mod-admin');
+  } else {document.getElementById('login-err').style.display='';}
+}
+function saveAdmin(){
+  S.cfg.nome=document.getElementById('adm-nome').value.trim()||'Duda Study';
+  S.cfg.sub=document.getElementById('adm-sub').value.trim();
+  var pw=document.getElementById('adm-pw').value;if(pw)S.cfg.pw=pw;
+  persist();
+  document.getElementById('appname').textContent=S.cfg.nome;
+  document.getElementById('appsub').textContent=S.cfg.sub;
+  closeMod('mod-admin');renderDash();
+}
+
+// ════ INIT ════
+document.getElementById('appname').textContent=S.cfg.nome;
+document.getElementById('appsub').textContent=S.cfg.sub;
+buildDriveNav();
+renderSemSels();
+renderDash();
+renderAudios();
+renderPlan('sem');
+</script>
+</body>
+</html>
